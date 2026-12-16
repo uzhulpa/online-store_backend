@@ -24,7 +24,10 @@ async function bootstrap() {
   app.enableCors({
     origin: origin.split(',').map((item) => item.trim()),
     allowedHeaders: ['Content-Type', 'Authorization'],
+<<<<<<< HEAD
     exposedHeaders: ['X-Cache'],
+=======
+>>>>>>> 6613dee71576d9acaa346c9d0aa1ad43336e44e0
   });
 
   const swaggerConfig = new DocumentBuilder()

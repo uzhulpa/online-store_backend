@@ -29,8 +29,12 @@ export class ProductsService {
     try {
       const cached = await this.redis.get(key);
       if (cached) {
+<<<<<<< HEAD
         const page = JSON.parse(cached) as Awaited<ReturnType<ProductsService['queryCatalog']>>;
         return { page, cacheHit: true };
+=======
+        return JSON.parse(cached) as Awaited<ReturnType<ProductsService['queryCatalog']>>;
+>>>>>>> 6613dee71576d9acaa346c9d0aa1ad43336e44e0
       }
     } catch {
       this.logger.warn('Catalog cache read failed');
@@ -42,7 +46,11 @@ export class ProductsService {
     } catch {
       this.logger.warn('Catalog cache write failed');
     }
+<<<<<<< HEAD
     return { page, cacheHit: false };
+=======
+    return page;
+>>>>>>> 6613dee71576d9acaa346c9d0aa1ad43336e44e0
   }
 
   private async queryCatalog(query: CatalogQueryDto) {

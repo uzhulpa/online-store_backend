@@ -47,7 +47,11 @@ npm run seed
 curl http://localhost:3000/health
 ```
 
+<<<<<<< HEAD
 Swagger: [https://online-store-1-j1vu.onrender.com/api/docs](https://online-store-1-j1vu.onrender.com/api/docs)
+=======
+Swagger: https://building-materials-98ep.onrender.com/api/docs
+>>>>>>> 6613dee71576d9acaa346c9d0aa1ad43336e44e0
 
 Контейнер приложения собирается в три стадии и запускается от пользователя `node`.
 
@@ -76,6 +80,11 @@ Swagger: [https://online-store-1-j1vu.onrender.com/api/docs](https://online-stor
 - Redis: отдельный хост, строка `REDIS_URL`. Контейнер redis из compose на Render не запускается.
 - Картинки: Cloudinary
 - API: Render, сборка из `server/Dockerfile`
+<<<<<<< HEAD
 - Фронтенд: `https://online-store-dza1.onrender.com/`
 - Бэкенд: `https://online-store-1-j1vu.onrender.com/`
 - Swagger: `https://online-store-1-j1vu.onrender.com/api/docs`
+=======
+- Публичный API: `https://building-materials-98ep.onrender.com/api/products`
+- Swagger: `https://building-materials-98ep.onrender.com/api/docs`
+>>>>>>> 6613dee71576d9acaa346c9d0aa1ad43336e44e0

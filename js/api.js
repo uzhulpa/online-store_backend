@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 const API_BASE = 'https://online-store-1-j1vu.onrender.com';
+=======
+const API_BASE = 'https://online-store-backend-2.onrender.com';
+>>>>>>> 6613dee71576d9acaa346c9d0aa1ad43336e44e0
 
 function getToken() {
     return localStorage.getItem('accessToken');
