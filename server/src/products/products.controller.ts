@@ -9,9 +9,11 @@ import {
   Patch,
   Post,
   Query,
+  Res,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import type { Response } from 'express';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Roles } from '../auth/roles.decorator';
 import { RolesGuard } from '../auth/roles.guard';
@@ -26,8 +28,13 @@ export class ProductsController {
   constructor(private readonly products: ProductsService) {}
 
   @Get()
-  findCatalog(@Query() query: CatalogQueryDto) {
-    return this.products.findCatalog(query);
+  async findCatalog(
+    @Query() query: CatalogQueryDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const { page, cacheHit } = await this.products.findCatalog(query);
+    response.setHeader('X-Cache', cacheHit ? 'HIT' : 'MISS');
+    return page;
   }
 
   @Get(':id')
